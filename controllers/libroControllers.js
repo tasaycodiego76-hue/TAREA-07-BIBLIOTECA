@@ -92,10 +92,7 @@ const{titulo, autor, num_paginas, categoria} = req.body
   if (!titulo && !autor && !num_paginas && !categoria){
    return res.status(400).json({mensaje: 'Falta completar los campos'})
   }
-
-  //Algoritmo eficiente de actualizacion
-  //NO SE HARA => UPDATE libros SET titulo = ?, autor = ?, num_paginas = ?, categoria = ? WHERE id ?
-  //SE DESARROLLARÁ => UPDATE libros SET titulo = ? WHERE id = ? 
+  
   let sqlParts = [] // campos que sufriran actualizacion
   let values = [] //valores para los campos
 
